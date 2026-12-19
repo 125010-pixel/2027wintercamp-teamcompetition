@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AppStep, RoundData, PlayerSlot } from './types';
-import { ROUND_CONFIGS, SLOTS, SUBSTITUTE_KEYS } from './constants';
+import { ROUND_CONFIGS, SLOTS } from './constants';
 import WelcomeScreen from './WelcomeScreen';
 import RulesScreen from './RulesScreen';
 import RoundPreview from './RoundPreview';
@@ -51,15 +51,9 @@ const App: React.FC = () => {
     }
   };
 
-  // 4スロット全て埋まっているか
-  const slotsAllFilled = (assignments: { [key: string]: string }) =>
-    SLOTS.every(s => !!assignments[s]);
-
-  // チーム登録完了の判定（全チームで補欠2名の設定必須）
-  const isTeamRegistrationComplete = (teamId: number, assignments: { [key: string]: string }) => {
-    if (!slotsAllFilled(assignments)) return false;
-    return SUBSTITUTE_KEYS.every(key => !!assignments[key]);
-  };
+  // 6スロットすべてに選手が登録されているか
+  const isTeamRegistrationComplete = (_teamId: number, assignments: { [key: string]: string }) =>
+    SLOTS.every(slot => !!assignments[slot]);
 
   const updateAssignments = (matchIdx: number, teamId: number, assignments: { [key: string]: string }) => {
     const newRounds = [...rounds];

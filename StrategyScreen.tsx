@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RoundData, PlayerSlot } from './types';
-import { TEAMS, SLOTS, SUBSTITUTE_KEYS } from './constants';
+import { TEAMS, SLOTS } from './constants';
 
 interface Props {
   round: RoundData;
@@ -8,7 +8,7 @@ interface Props {
   onComplete: () => void;
 }
 
-type AssignmentKey = PlayerSlot | typeof SUBSTITUTE_KEYS[number];
+type AssignmentKey = PlayerSlot;
 
 const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete }) => {
   const [activeTeamId, setActiveTeamId] = useState<number | null>(null);
@@ -22,8 +22,7 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
     const match = matchesForRound.find(m => m.team1Id === teamId || m.team2Id === teamId);
     if (!match) return false;
     const assignments = match.assignments[teamId];
-    return SLOTS.every(slot => !!assignments[slot]) &&
-      SUBSTITUTE_KEYS.every(key => !!assignments[key]);
+    return SLOTS.every(slot => !!assignments[slot]);
   };
 
   const startRegistration = (teamId: number) => {
@@ -61,10 +60,9 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
 
   const submitRegistration = () => {
     if (activeTeamId === null) return;
-    const keys = [...SLOTS, ...SUBSTITUTE_KEYS];
-    const selected = keys.map(key => tempAssignments[key] || "");
+    const selected = SLOTS.map(key => tempAssignments[key] || "");
     if (selected.some(name => !name) || new Set(selected).size !== 6) {
-      alert("出場選手4名と補欠2名を、重複なく選択してください。");
+      alert("6名全員を重複なく選択してください。");
       return;
     }
     const matchIdx = matchesForRound.findIndex(m => m.team1Id === activeTeamId || m.team2Id === activeTeamId);
@@ -74,14 +72,14 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
 
   const canProceed = allTeamIds.every(id => isTeamDone(id));
   const activeTeam = activeTeamId ? TEAMS.find(t => t.id === activeTeamId) : null;
-  const remaining = [...SLOTS, ...SUBSTITUTE_KEYS].filter(key => !tempAssignments[key]).length;
+  const remaining = SLOTS.filter(key => !tempAssignments[key]).length;
 
   return (
     <div className="space-y-10 animate-fadeIn max-w-3xl mx-auto">
       <div className="text-center">
-        <h2 className="text-3xl font-black font-serif-shogi text-white">オーダー登録 (4 vs 4)</h2>
+        <h2 className="text-3xl font-black font-serif-shogi text-white">オーダー登録 (6 vs 6)</h2>
         <div className="accent-line mt-4 mb-2"></div>
-        <p className="text-stone-400 font-bold text-sm tracking-widest uppercase">各チーム6名から出場4名・補欠2名を登録</p>
+        <p className="text-stone-400 font-bold text-sm tracking-widest uppercase">各チーム6名全員を対局スロットA〜Fに登録</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -95,7 +93,7 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
                 <div>
                   <div className="text-amber-600 text-[10px] font-black uppercase tracking-widest mb-1">TEAM NAME</div>
                   <div className="text-2xl font-black text-white">{team?.name}</div>
-                  <div className="mt-1 text-[10px] font-bold text-stone-500 uppercase tracking-widest">登録人数6名（出場4名・補欠2名）</div>
+                  <div className="mt-1 text-[10px] font-bold text-stone-500 uppercase tracking-widest">登録人数6名（全員出場）</div>
                 </div>
                 <div className={`w-4 h-4 rounded-full ${done ? 'bg-stone-600' : 'bg-amber-600 animate-pulse'}`}></div>
               </div>
@@ -126,16 +124,6 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
                   </select>
                 </div>
               ))}
-              {SUBSTITUTE_KEYS.map((key, idx) => (
-                <div key={key} className="flex flex-col space-y-2 pt-3 border-t border-stone-800">
-                  <label className="text-xs font-black text-red-400 uppercase">補欠 {idx + 1}</label>
-                  <select value={tempAssignments[key] || ""} onChange={e => handleSelectPlayer(key, e.target.value)}
-                    className="bg-stone-900 border-2 border-red-900/60 p-3 rounded-lg font-bold text-white focus:border-red-500 outline-none">
-                    <option value="">-- 補欠選手を選択 --</option>
-                    {activeTeam.players.map(p => <option key={p} value={p}>{p}</option>)}
-                  </select>
-                </div>
-              ))}
             </div>
 
             <div className="flex space-x-4 pt-4">
@@ -152,7 +140,7 @@ const StrategyScreen: React.FC<Props> = ({ round, onUpdateAssignment, onComplete
           <div className="bg-stone-900 p-8 rounded-xl border border-stone-700 max-w-sm w-full space-y-8 shadow-2xl text-center">
             <div className="space-y-3">
               <p className="text-xl font-black text-white">選手が重複しています</p>
-              <p className="text-stone-400 font-medium">「<span className="text-white font-bold">{swapModal.playerName}</span>」は既に {swapModal.prevSlot.startsWith('substitute') ? '補欠' : `Slot ${swapModal.prevSlot}`} で選ばれています。入れ替えますか？</p>
+              <p className="text-stone-400 font-medium">「<span className="text-white font-bold">{swapModal.playerName}</span>」は既に {`Slot ${swapModal.prevSlot}`} で選ばれています。入れ替えますか？</p>
             </div>
             <div className="flex space-x-4">
               <button onClick={() => setSwapModal(null)} className="flex-1 py-4 btn-outline rounded-lg">キャンセル</button>

@@ -35,7 +35,7 @@ const BattleScreen: React.FC<Props> = ({ round, onReport, onAllFinished }) => {
           対局進行・勝敗報告
         </h2>
         <div className="accent-line max-w-xs mx-auto mt-4 mb-2"></div>
-        <p className="text-stone-400 font-bold text-sm tracking-widest">Active Game Tracking (4 vs 4)</p>
+        <p className="text-stone-400 font-bold text-sm tracking-widest">Active Game Tracking (6 vs 6)</p>
       </div>
 
       <div className="grid grid-cols-1 gap-10">

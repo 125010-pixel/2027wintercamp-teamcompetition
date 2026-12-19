@@ -29,7 +29,7 @@ const RoundPreview: React.FC<Props> = ({ round, onNext }) => {
                 <div className="flex-1 space-y-3">
                   <div className="text-lg font-black text-white">{t1?.name}</div>
                   <div className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">
-                    6名（出場4名・補欠2名）
+                    6名全員が出場
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {t1?.players.map(p => (
@@ -49,7 +49,7 @@ const RoundPreview: React.FC<Props> = ({ round, onNext }) => {
                 <div className="flex-1 space-y-3">
                   <div className="text-lg font-black text-white">{t2?.name}</div>
                   <div className="text-[10px] font-bold text-stone-500 uppercase tracking-widest">
-                    6名（出場4名・補欠2名）
+                    6名全員が出場
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {t2?.players.map(p => (

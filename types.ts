@@ -1,4 +1,4 @@
-export type PlayerSlot = 'A' | 'B' | 'C' | 'D';
+export type PlayerSlot = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
 export interface Team {
   id: number;
@@ -12,7 +12,7 @@ export interface MatchAssignment {
 
 export interface GameResult {
   slot: PlayerSlot;
-  winnerTeamId: number | null | -1; // -1 = 引き分けスロット（参考用）
+  winnerTeamId: number | null | -1;
 }
 
 export interface RoundMatch {

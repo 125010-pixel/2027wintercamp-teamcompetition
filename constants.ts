@@ -14,6 +14,5 @@ export const ROUND_CONFIGS = [
   { round: 3, pairings: [[1, 4], [2, 3]] }
 ];
 
-export const SLOTS: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
-export const SUBSTITUTE_KEYS = ['substitute1', 'substitute2'] as const;
+export const SLOTS: ('A' | 'B' | 'C' | 'D' | 'E' | 'F')[] = ['A', 'B', 'C', 'D', 'E', 'F'];
 export const PASSWORD_REPORT = "maki";

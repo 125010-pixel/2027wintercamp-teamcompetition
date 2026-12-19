@@ -9,11 +9,11 @@ interface Props {
 const FinalStandings: React.FC<Props> = ({ allRounds }) => {
   const [revealStep, setRevealStep] = useState(0);
 
-  // 4 vs 4 勝敗ルール（前大会方式）:
+  // 6 vs 6 勝敗ルール:
   //   自チームの勝ち数 (myWins) が
-  //     3勝以上 → 勝ち点 2
-  //     2勝    → 勝ち点 1
-  //     1勝以下 → 勝ち点 0
+  //     4勝以上 → 勝ち点 2
+  //     3勝    → 勝ち点 1
+  //     2勝以下 → 勝ち点 0
   const teamStats = TEAMS.map(team => {
     let points = 0;
     let individualWins = 0;
@@ -23,8 +23,8 @@ const FinalStandings: React.FC<Props> = ({ allRounds }) => {
         if (match.team1Id === team.id || match.team2Id === team.id) {
           const myWins = match.results.filter(r => r.winnerTeamId === team.id).length;
           individualWins += myWins;
-          if (myWins >= 3) points += 2;
-          else if (myWins === 2) points += 1;
+          if (myWins >= 4) points += 2;
+          else if (myWins === 3) points += 1;
         }
       });
     });
@@ -37,7 +37,7 @@ const FinalStandings: React.FC<Props> = ({ allRounds }) => {
     return b.individualWins - a.individualWins;
   });
 
-  // 個人勝数（各チームの補欠はベンチのため個人勝数にカウントされない）
+  // 個人勝数（6名全員が出場するため、全選手を集計）
   const playerStatsMap: { [name: string]: number } = {};
   TEAMS.forEach(t => t.players.forEach(p => playerStatsMap[p] = 0));
 
@@ -75,7 +75,7 @@ const FinalStandings: React.FC<Props> = ({ allRounds }) => {
         <span className="text-amber-600 text-xs font-black uppercase tracking-[0.5em]">Final Results Reveal</span>
         <h2 className="text-6xl font-black font-serif-shogi text-white">栄光の表彰式</h2>
         <div className="accent-line max-w-sm mx-auto"></div>
-        <p className="text-stone-500 text-xs">勝ち点: 3勝以上=2点 / 2勝=1点 / 1勝以下=0点</p>
+        <p className="text-stone-500 text-xs">勝ち点: 4勝以上=2点 / 3勝=1点 / 2勝以下=0点</p>
       </div>
 
       <div className="space-y-6">

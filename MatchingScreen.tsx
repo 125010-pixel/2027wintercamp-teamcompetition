@@ -15,7 +15,7 @@ const MatchingScreen: React.FC<Props> = ({ round, onNext }) => {
     <div className="space-y-12 animate-fadeIn max-w-6xl mx-auto pb-20">
       <div className="text-center space-y-4">
         <div className="inline-block bg-amber-600/10 text-amber-500 px-6 py-1 rounded-full text-xs font-black tracking-widest uppercase border border-amber-600/20">
-          Round Pairing & Placement (4 vs 4)
+          Round Pairing & Placement (6 vs 6)
         </div>
         <h2 className="text-5xl font-black font-serif-shogi text-white">第{round.roundNumber}回戦：対局配置</h2>
         <div className="accent-line max-w-md mx-auto"></div>

@@ -18,13 +18,13 @@ const RoundReveal: React.FC<Props> = ({ round, onNext }) => {
     const m = round.matches[matchIdx];
     const s1 = getTeamScore(matchIdx, m.team1Id);
     const s2 = getTeamScore(matchIdx, m.team2Id);
-    // 4 vs 4: 3勝以上でチーム勝利、2勝は引き分け(勝ち点1)、それ以下は負け
+    // 6 vs 6: 4勝以上でチーム勝利、3勝ずつは引き分け(勝ち点1)、それ以下は負け
     let winner: number | null = null;
     let resultText = '';
     let teamPoints = '';
-    if (s1 >= 3) { winner = m.team1Id; resultText = `の勝利 (${s1} - ${s2})`; teamPoints = '勝ち点 +2'; }
-    else if (s2 >= 3) { winner = m.team2Id; resultText = `の勝利 (${s1} - ${s2})`; teamPoints = '勝ち点 +2'; }
-    else if (s1 === 2 && s2 === 2) { resultText = `引き分け (2 - 2)`; teamPoints = '勝ち点 +1 (両チーム)'; }
+    if (s1 >= 4) { winner = m.team1Id; resultText = `の勝利 (${s1} - ${s2})`; teamPoints = '勝ち点 +2'; }
+    else if (s2 >= 4) { winner = m.team2Id; resultText = `の勝利 (${s1} - ${s2})`; teamPoints = '勝ち点 +2'; }
+    else if (s1 === 3 && s2 === 3) { resultText = `引き分け (3 - 3)`; teamPoints = '勝ち点 +1 (両チーム)'; }
     else if (s1 > s2) { winner = m.team1Id; resultText = `辛勝 (${s1} - ${s2})`; teamPoints = '勝ち点 +0'; }
     else if (s2 > s1) { winner = m.team2Id; resultText = `辛勝 (${s1} - ${s2})`; teamPoints = '勝ち点 +0'; }
     return { winner, resultText, teamPoints, s1, s2 };

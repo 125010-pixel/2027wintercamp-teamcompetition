@@ -11,12 +11,12 @@ interface Props {
 }
 
 const LayoutMap: React.FC<Props> = ({ matches }) => {
-  const SLOTS: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
+  const SLOTS: ('A' | 'B' | 'C' | 'D' | 'E' | 'F')[] = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   const Seat = ({ name, isTop }: { name: string; isTop: boolean }) => (
     <div className="flex flex-col items-center">
       {!isTop && <div className="w-12 h-0.5 bg-stone-700 mb-2"></div>}
-      <div className="w-20 md:w-24 h-12 flex items-center justify-center bg-stone-900 border border-stone-700 rounded shadow-lg px-1">
+      <div className="w-16 md:w-20 h-12 flex items-center justify-center bg-stone-900 border border-stone-700 rounded shadow-lg px-1">
         <span className="text-[10px] md:text-xs font-black text-white truncate text-center">
           {name || '---'}
         </span>
@@ -27,10 +27,10 @@ const LayoutMap: React.FC<Props> = ({ matches }) => {
 
   const BoardGroup = ({ match, slots, colorClass }: {
     match: MatchLite;
-    slots: ('A' | 'B' | 'C' | 'D')[];
+    slots: ('A' | 'B' | 'C' | 'D' | 'E' | 'F')[];
     colorClass: string;
   }) => (
-    <div className="flex space-x-2 md:space-x-3">
+    <div className="flex space-x-2">
       {slots.map(slot => (
         <div key={slot} className="flex flex-col items-center space-y-4">
           <Seat name={match.assignments[match.team1Id]?.[slot]} isTop={true} />
@@ -53,10 +53,10 @@ const LayoutMap: React.FC<Props> = ({ matches }) => {
       <div className="absolute top-0 right-0 p-4 opacity-5 text-6xl font-black">MAP</div>
       <div className="flex items-center justify-between border-b border-stone-800 pb-4">
         <h3 className="text-2xl font-black font-serif-shogi text-amber-500">会場座席配置図</h3>
-        <span className="text-[10px] text-stone-500 font-bold tracking-widest uppercase">4 vs 4 (16 Players)</span>
+        <span className="text-[10px] text-stone-500 font-bold tracking-widest uppercase">6 vs 6 (24 Players)</span>
       </div>
 
-      <div className="flex justify-center items-center space-x-4 md:space-x-8 overflow-x-auto pb-4">
+      <div className="flex justify-start md:justify-center items-center space-x-4 md:space-x-8 overflow-x-auto pb-4">
         {matches.map((match, idx) => {
           const accent = colors[idx] || colors[0];
           const accentText = accent.color === 'amber' ? 'text-amber-500' : 'text-red-500';
