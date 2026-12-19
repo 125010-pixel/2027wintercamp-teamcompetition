@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AppStep, RoundData, PlayerSlot } from './types';
-import { ROUND_CONFIGS, SLOTS, SUBSTITUTE_KEY, TEAM_WITH_SUBSTITUTE } from './constants';
+import { ROUND_CONFIGS, SLOTS, SUBSTITUTE_KEYS } from './constants';
 import WelcomeScreen from './WelcomeScreen';
 import RulesScreen from './RulesScreen';
 import RoundPreview from './RoundPreview';
@@ -55,13 +55,10 @@ const App: React.FC = () => {
   const slotsAllFilled = (assignments: { [key: string]: string }) =>
     SLOTS.every(s => !!assignments[s]);
 
-  // チーム登録完了の判定（チーム②のみ補欠設定必須）
+  // チーム登録完了の判定（全チームで補欠2名の設定必須）
   const isTeamRegistrationComplete = (teamId: number, assignments: { [key: string]: string }) => {
     if (!slotsAllFilled(assignments)) return false;
-    if (teamId === TEAM_WITH_SUBSTITUTE) {
-      return !!assignments[SUBSTITUTE_KEY];
-    }
-    return true;
+    return SUBSTITUTE_KEYS.every(key => !!assignments[key]);
   };
 
   const updateAssignments = (matchIdx: number, teamId: number, assignments: { [key: string]: string }) => {
