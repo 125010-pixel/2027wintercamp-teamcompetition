@@ -1,0 +1,2 @@
+# 2027wintercamp-teamcompetition
+2027wintercamp,teamcompetition
